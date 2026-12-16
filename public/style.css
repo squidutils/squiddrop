@@ -1,0 +1,96 @@
+:root {
+  --bg: #0f1216;
+  --card: #171b21;
+  --line: #262c35;
+  --fg: #e6e9ee;
+  --muted: #8b95a3;
+  --accent: #4f9cf0;
+  --danger: #e0574f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+h1 { font-size: 1.15rem; margin: 0; letter-spacing: .02em; }
+h2 { font-size: 1rem; margin: 0 0 .9rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.narrow { max-width: 380px; margin-left: auto; margin-right: auto; }
+.center { text-align: center; }
+
+.grid { display: grid; gap: .85rem; }
+
+label { display: grid; gap: .3rem; font-size: .9rem; }
+
+input, button {
+  font: inherit;
+  border-radius: 8px;
+}
+
+input {
+  padding: .55rem .65rem;
+  background: #0d1014;
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+button {
+  padding: .55rem .9rem;
+  background: var(--accent);
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+
+button.link {
+  background: none;
+  color: var(--muted);
+  padding: 0;
+}
+button.danger { background: var(--danger); }
+
+a.link, .link { color: var(--muted); text-decoration: none; }
+a.link:hover { color: var(--fg); }
+
+.muted { color: var(--muted); font-size: .85rem; }
+.error { color: var(--danger); margin: 0 0 .5rem; }
+
+.copy { display: flex; gap: .5rem; }
+.copy input { flex: 1; }
+
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+td.name { word-break: break-all; }
+table form { margin: 0; }
+
+.foot { color: var(--muted); font-size: .78rem; text-align: center; margin-top: 2rem; }

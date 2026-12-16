@@ -1,0 +1,53 @@
+<header class="bar">
+  <h1>squiddrop</h1>
+  <form method="post" action="/logout"><button class="link" type="submit">log out</button></form>
+</header>
+
+<section class="card">
+  <h2>Upload a file</h2>
+  <form method="post" action="/upload" enctype="multipart/form-data" class="grid">
+    <label>File
+      <input type="file" name="file" required>
+    </label>
+    <label>Password <span class="muted">(optional)</span>
+      <input type="text" name="password" autocomplete="off" placeholder="leave blank for none">
+    </label>
+    <label>Expires after
+      <input type="text" name="ttl" placeholder="e.g. 7d, 6h, 30m — blank = default">
+    </label>
+    <label>Max downloads
+      <input type="number" name="max_downloads" min="1" value="1">
+    </label>
+    <button type="submit">Create link</button>
+  </form>
+  <p class="muted">One download, then the file is deleted — raise “max downloads” to allow more. A time limit always applies as a backstop.</p>
+</section>
+
+<section class="card">
+  <h2>Active drops (<%= drops.length %>)</h2>
+  <% if drops.empty? %>
+    <p class="muted">Nothing waiting to be collected.</p>
+  <% else %>
+    <table>
+      <thead>
+        <tr><th>File</th><th>Size</th><th>Left</th><th>Expires</th><th>Pw</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% drops.each do |d| %>
+          <tr>
+            <td class="name"><%= d["filename"] %></td>
+            <td><%= human_size(d["size"]) %></td>
+            <td><%= d["max_downloads"] - d["download_count"] %>/<%= d["max_downloads"] %></td>
+            <td><%= time_left(d["expires_at"]) %></td>
+            <td><%= store.password?(d) ? "🔒" : "—" %></td>
+            <td>
+              <form method="post" action="/revoke/<%= d["token"] %>" onsubmit="return confirm('Burn this drop now?')">
+                <button class="danger" type="submit">burn</button>
+              </form>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</section>

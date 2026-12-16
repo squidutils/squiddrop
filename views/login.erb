@@ -1,0 +1,10 @@
+<section class="card narrow">
+  <h2>squiddrop</h2>
+  <% if error %><p class="error"><%= error %></p><% end %>
+  <form method="post" action="/login" class="grid">
+    <label>Admin token
+      <input type="password" name="token" autocomplete="current-password" autofocus>
+    </label>
+    <button type="submit">Sign in</button>
+  </form>
+</section>

@@ -1,0 +1,14 @@
+<header class="bar">
+  <h1>squiddrop</h1>
+  <a class="link" href="/">&larr; back</a>
+</header>
+
+<section class="card">
+  <h2>Link created</h2>
+  <p>Send this link. It works <strong>once</strong> (unless you raised the limit), then the file is deleted.</p>
+  <div class="copy">
+    <input id="u" type="text" readonly value="<%= url %>">
+    <button type="button" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText(document.getElementById('u').value)">copy</button>
+  </div>
+  <p class="muted">The link is shown only now — it isn’t recoverable later.</p>
+</section>

@@ -1,0 +1,10 @@
+.git
+.gitignore
+data
+.env
+tmp
+vendor/bundle
+.bundle
+*.sqlite3
+*.sqlite3-*
+README.md

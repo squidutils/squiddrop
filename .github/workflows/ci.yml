@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Syntax check
+        run: ruby -c app.rb && ruby -c lib/squiddrop/store.rb
+      - name: Tests
+        run: bundle exec ruby -Itest test/app_test.rb

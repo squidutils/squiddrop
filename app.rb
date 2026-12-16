@@ -61,6 +61,11 @@ module Squiddrop
       set :dump_errors, true
       set :raise_errors, false
       set :logging, true
+      # The Host varies (public hostname via the proxy, or IP:port for admin)
+      # and is validated upstream by the reverse proxy + firewall, so Sinatra's
+      # host-authorization check only gets in the way. An empty permitted_hosts
+      # disables it; other Rack::Protection middleware stays on.
+      set :host_authorization, permitted_hosts: []
 
       data_dir = ENV.fetch("SQUIDDROP_DATA_DIR") { File.join(settings.root, "data") }
       db_path  = ENV.fetch("SQUIDDROP_DB") { File.join(data_dir, "squiddrop.sqlite3") }
@@ -210,6 +215,13 @@ module Squiddrop
 
     post "/d/:token" do
       deliver(params[:token], params[:password])
+    end
+
+    # Liveness check for the deploy health-gate / monitoring. Reveals nothing
+    # and is not proxied publicly (the reverse proxy only forwards /d/...).
+    get "/healthz" do
+      content_type "text/plain"
+      "ok"
     end
 
     # -------- admin: upload / manage (LAN/VPN only) --------
